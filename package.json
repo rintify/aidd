@@ -1,0 +1,8 @@
+{
+  "name": "aidd",
+  "private": true,
+  "version": "7.1.0",
+  "scripts": {
+    "test": "bash tests/claude-code/test-executing-plans-scripts.sh && bash tests/claude-code/test-sdd-workspace.sh && npm test --prefix tests/brainstorm-server"
+  }
+}
