@@ -4,67 +4,71 @@
 
 ## 使い始める
 
-シンボリックリンクが有効な環境でチェックアウトし、ルートで Codex または Claude Code を起動します。[共通方針](AGENTS.md) を読み、[using-superpowers](skills/using-superpowers/SKILL.md) から該当するスキルを選びます。実体は `skills/` に一組だけあり、`.agents/skills` と `.claude/skills` が同じ場所を参照します。上流のプラグインも導入している場合は、同名のスキルがこのリポジトリのファイルを参照しているか確認してください。
+依頼者は会話で作業を依頼し、Issue で目的や計画を、PR で変更内容や検証結果を確認できます。ファイルの調査、手順の確認、作業の記録は AI が行います。
+
+シンボリックリンクが有効な環境でチェックアウトし、ルートで Codex または Claude Code を起動します。AI は `AGENTS.md` を読み、`using-superpowers` から該当するスキルを選びます。実体は `skills/` に一組だけあり、`.agents/skills` と `.claude/skills` が同じ場所を参照します。上流のプラグインも導入している場合は、同名のスキルがこのリポジトリのファイルを参照しているか AI が確認します。
 
 まずは既存のプロジェクトで、終了地点を明示して試せます。
 
 > 退会後も以前の URL で共有資料を読める問題を調べ、対策を計画にまとめてください。起票、実装、push はしないでください。
 
-既存リポジトリに移す場合は、`skills/`、参照用リンク、[LICENSE](LICENSE) を一緒に配置します。既存のスキル用ディレクトリがあれば個別の相対リンクを追加します。`AGENTS.md`、`CLAUDE.md`、`.github/` は導入先の固有の指示と重複しないよう統合します。作業用の `.superpowers/` と個人設定の `.local/` は Git の対象外にします。導入先にこの雛形のテスト用 package.json を上書きコピーする必要はありません。
+既存リポジトリに移す場合は、`skills/`、参照用リンク、`LICENSE` を一緒に配置します。既存のスキル用ディレクトリがあれば個別の相対リンクを追加します。`AGENTS.md`、`CLAUDE.md`、`docs/`、`.github/` は導入先の固有の指示と重複しないよう統合します。作業用の `.superpowers/` と個人設定の `.local/` は Git の対象外にします。導入先にこの雛形のテスト用 package.json を上書きコピーする必要はありません。
+
+## 壁打ちと計画作成
+
+`brainstorming` で目的と要件を整理し、たたき台を示して設計を詰めます。計画も依頼されたら、同じ担当が並行して `writing-plans` で決まった範囲を実装手順と検証方法に落とし込みます。設計上の判断が残っていれば、その部分だけを壁打ちで扱います。
+
+起票前の独立レビューでは、まず現行リポジトリ、対象 Issue の本文、全コメントから実装と検証の条件を読み取れるか確認します。本文には変わりにくい方針を、コメントには計画で決めた具体策や提案を記録します。その後、承認済みの計画との対応と、一件ずつ統合した場合の整合性を確認します。
+
+## 作業の記録
+
+AI は着手・再開時に `using-superpowers` の「作業の記録と再開」に従い、`docs/INDEX.md` から関連資料を特定します。既存のプロジェクトでは導入先の資料を優先し、索引の参照先を合わせます。設計書と計画書は Issue コメントで共有し、起票前と実行時は Git 管理外の Markdown を使います。起票前の草案と手元の進捗は別の作業ツリーに自動では移りません。
+
+`skills/executing-plans/plan-workspace.md` の「計画コメントの取得例」に GitHub CLI での手順があります。
 
 ## 原版からの変更
 
-原版の 15 件のうち 11 件を同じ名前で残しました。独自スキルは追加していません。日本語の説明と例文を使い、プログラムが読み取る名前やコマンド、英語の出力例、コード内のコメントには原文も残しています。各スキルと共通方針の違いは次のとおりです。
+原版の 15 件のうち 11 件を同じ名前で残しました。Issue 作成と分割レビューの 2 件を追加し、計 13 件を配布します。うち `brainstorming` と `writing-plans` は、Codex の `plan`（0.45.2）の対話・設計手法を参考に AIDD 用に書き直しました。別途 `plan` を導入する必要はありません。日本語の説明と例文を使い、プログラムが読み取る名前やコマンド、英語の出力例、コード内のコメントには原文も残しています。各スキルと共通方針の違いは次のとおりです。
 
 | スキル | 引き継いだ役割と変更点 |
 |---|---|
-| [using-superpowers](skills/using-superpowers/SKILL.md) | 起動順、適用判断、環境別の資料。導入はリポジトリの指示ファイルから行い、委任の用途を独立レビューに絞ります。 |
-| [brainstorming](skills/brainstorming/SKILL.md) | 対話、案の比較、試作、設計書、実装者の視点での点検。点検は自分で行い、[画面案サーバー](skills/brainstorming/visual-companion.md)の表示も日本語にしました。 |
-| [writing-plans](skills/writing-plans/SKILL.md) | 計画書の保存、共通制約、レビュー重点項目、各タスクの入出力と検証方法。実行方式は同一セッションに固定します。 |
-| [using-git-worktrees](skills/using-git-worktrees/SKILL.md) | 既存の分離環境の判定、標準機能の優先、分岐元の確認、環境構築、変更前の検査。 |
-| [executing-plans](skills/executing-plans/SKILL.md) | タスク抽出、進捗の記録、再開、差分資料の生成。最終レビューは PR の独立レビューと兼ね、修正後は変更範囲を再確認します。 |
-| [test-driven-development](skills/test-driven-development/SKILL.md) | 失敗、成功、整理のサイクルと[テスト設計](skills/test-driven-development/writing-good-tests.md)。新規テストの要否と、後から書いたテストの扱いは共通方針で指定します。 |
-| [systematic-debugging](skills/systematic-debugging/SKILL.md) | 根本原因の調査、正常例との比較、仮説検証、修正。逆方向の追跡、多層防御、条件待ち、テストの切り分け用スクリプトを含みます。 |
-| [verification-before-completion](skills/verification-before-completion/SKILL.md) | 実行結果、終了状態、失敗件数を照合してから完了を報告します。 |
-| [requesting-code-review](skills/requesting-code-review/SKILL.md) | 比較範囲を特定し、[依頼の雛形](skills/requesting-code-review/code-reviewer.md)を使って独立した担当に渡します。 |
-| [receiving-code-review](skills/receiving-code-review/SKILL.md) | 指摘をコードと照合し、修正、検証、技術的な反論を行います。 |
-| [finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md) | 統合方法の選択、未コミットファイルの保護、後片付け。終了地点が決まっていれば再度選択を求めず、GitHub での統合は共通方針に従います。 |
+| `using-superpowers` | 起動順、適用判断、環境別の資料。導入はリポジトリの指示ファイルから行い、委任の用途を独立レビューに絞ります。 |
+| `brainstorming` | 新規開発と既存変更で調査と質問を分け、具体例から要件と設計を決めます。`skills/brainstorming/questions.md` と `skills/brainstorming/technical-design.md` を使い、非機能要件、チームの経験、運用環境に合う技術と構成を提案します。製品や主要機能の設計前に `skills/brainstorming/reuse.md` に従って既存製品の利用、拡張、フォーク、自作を比較します。画面案サーバーと設計の自己点検を引き続き使います。 |
+| `writing-plans` | 利用例、非機能要件、技術構成、体制、運用・移行のリスクから実装順と検証方法を決めます。Superpowers のタスク抽出書式を維持し、承認後は起票と実装のスキルに引き継ぎます。 |
+| `writing-issues` | 承認された計画を作業単位に分け、本文とコメントを作り、独立レビュー後に起票します。 |
+| `reviewing-issues` | 一件ごとの実装可能性、計画との対応、順に統合したときの整合性を確認します。 |
+| `using-git-worktrees` | 既存の分離環境の判定、標準機能の優先、分岐元の確認、環境構築、変更前の検査。 |
+| `executing-plans` | タスク抽出、進捗の記録、再開、手元での差分確認。最終レビューは PR の独立レビューと兼ね、修正後は変更範囲を再確認します。 |
+| `test-driven-development` | 失敗、成功、整理のサイクルとテスト設計（`skills/test-driven-development/writing-good-tests.md`）。新規テストの要否と、後から書いたテストの扱いはこのスキルの「検証方法」で指定します。 |
+| `systematic-debugging` | 根本原因の調査、正常例との比較、仮説検証、修正。逆方向の追跡、多層防御、条件待ち、テストの切り分け用スクリプトを含みます。 |
+| `verification-before-completion` | 実行結果、終了状態、失敗件数を照合してから完了を報告します。 |
+| `requesting-code-review` | PR の URL だけを知らせます。レビュアーが要件と履歴、差分、検査結果を自分で調べ、指摘と判定を PR に残します。 |
+| `receiving-code-review` | 指摘をコードと照合し、修正、検証、技術的な反論を行います。 |
+| `finishing-a-development-branch` | ドラフト PR の作成、CI と独立レビュー、Squash マージ、未コミットファイルの保護と後片付け。指定された工程で止め、続きから再開します。 |
 
 **配布から除いた 4 件**
 
-- `subagent-driven-development`　タスクごとに実装担当と確認担当を起動する方式。単独実行にも必要な `sdd-repo`、`sdd-workspace`、`task-brief`、`review-package` は [executing-plans の scripts](skills/executing-plans/scripts) に移し、呼び出し元とテストの参照先を合わせました。
+- `subagent-driven-development`　タスクごとに実装担当と確認担当を起動する方式。実装担当が手元で使える `sdd-repo`、`sdd-workspace`、`task-brief`、`review-package` は `skills/executing-plans/scripts` に移し、呼び出し元とテストの参照先を合わせました。
 - `dispatching-parallel-agents`　独立した作業を複数の担当に並列委任する手順。
 - `writing-skills`　スキル自体の作成・評価用の手順。
 - `diagnosing-superpowers`　セッション記録を調べて保守者向けの報告を作る手順。原版では七つの観点ごとに分析担当を並列で起動するため、除外しました。アプリの不具合調査には引き続き `systematic-debugging` を使います。
 
-**実行方式に伴う変更**として、[Claude Code の補足](skills/using-superpowers/references/claude-code-tools.md)から、別の調整役がさらに実装とレビューを委任する手順を省きました。他の環境でも、委任の説明は独立レビューに使う範囲に合わせています。
+**実行方式に伴う変更**として、Claude Code の補足（`skills/using-superpowers/references/claude-code-tools.md`）から、別の調整役がさらに実装とレビューを委任する手順を省きました。環境別の資料は Codex と Claude Code に絞りました。
 
-**追加した運用**は [AGENTS.md](AGENTS.md)、[Issue テンプレート](.github/ISSUE_TEMPLATE)、[PR テンプレート](.github/pull_request_template.md)、[CI](.github/workflows/ci.yml) にあります。上流の配布用プラグイン、起動フック、公開用ツール一式は含めていません。上流を更新するときは基準コミットと新しい版の `skills/` と `LICENSE` を比較し、対象外の機能の追加と採用した手順の変更を区別します。対象の手順、例外、具体例、参照先、補助ファイルを原版と照合して更新します。
+**追加した運用**は 各スキルと `AGENTS.md`、`.github/ISSUE_TEMPLATE`、`.github/pull_request_template.md`、`.github/workflows/ci.yml` にあります。上流の配布用プラグイン、起動フック、公開用ツール一式は含めていません。上流を更新するときは基準コミットと新しい版の `skills/` と `LICENSE` を比較し、対象外の機能の追加と採用した手順の変更を区別します。対象の手順、例外、具体例、参照先、補助ファイルを原版と照合して更新します。
 
 ## GitHub の設定
 
-GitHub に統合する場合は、管理者が既存の保護設定と権限を確認し、合意した変更だけを適用します。テンプレートをコピーしただけでは設定は移りません。
+フォーク元への誤投稿を防ぐため、`using-superpowers` の「GitHub の宛先を確認する」で操作先を確認します。CLI の例の `repo` は確認済みの `OWNER/REPO` です。
 
-- main への直接 push、強制 push、削除を禁止し、管理者を含めて PR と最新の main の取り込みを必須にします。Squash マージだけを許可し、統合後の作業ブランチを自動削除します。
-- 必須チェックは `ci` と `review`。既存の追加要件を維持します。ドラフト PR でも CI を動かし、同じ PR の古い実行は中止します。導入先では既存の書式、型、テスト、ビルドを反映した `ci` を使います。
-- `review` は独立したレビューの結果を示すコミットステータスです。GitHub の標準の PR 承認とは区別します。CI はこの承認を自動発行しません。厳密な発行元制限が必要なら専用 GitHub App に発行権限を限定し、必須チェックの送信元も固定します。
-- 試験用 PR で両方の結果を確認し、追加コミット後に新しい版の両方の成功がそろうまで統合できないことを確かめます。
+以下は **AIDD を導入するプロジェクト** の設定です。雛形のコピーだけでは、GitHub の保護設定やレビュアーの自動起動は有効になりません。既存の保護と検査を維持し、導入先の管理者が対象ブランチ、検査名、レビュー担当を決めます。
 
-以下は同一リポジトリ内での登録例です。独立した担当の承認を得て、根拠を PR に記録した後、登録権限のある依頼側が GitHub CLI で実行します。`pr` には PR 番号、`reviewed` には担当が確認した完全な SHA、`evidence` には結果を記録したコメントの URL を設定します。
+- **レビューを実装者から独立させる。** ドラフト PR の作成、更新、指摘への返信を担当に通知します。AI を使う場合は、実装者から独立した環境で確認済みの `skills/requesting-code-review/code-reviewer.md` と参照先を読み込み、対象 PR の URL だけを入力します。実装者や提出コードが起動設定や指示を書き換えたり、承認用の認証情報を使ったりできないようにします。
+- **統合先を保護する。** 直接 push、強制 push、削除、保護の迂回を禁止します。PR、最新の統合先の取り込み、必須の CI、未解決スレッドの解消、GitHub で有効な独立承認を必須にします。古い承認を変更時に取り消し、直近の変更を push した人以外の承認を求めます。実装者に保護設定の変更や他の担当のレビューを取り消す権限を与えません。
+- **導入先の CI を使う。** ドラフト PR でも書式、型、テスト、ビルドなど必要な検査を実行し、同じ PR の古い実行は中止します。検査の成功とレビューの承認を別々に確認します。統合方法は Squash に限定し、統合した作業ブランチを自動削除します。
+- **試験用 PR で確かめる。** 未レビュー、実装者の「承認」コメント、要修正、未解決の指摘、承認後の差分追加の各状態で統合が止まることを確認します。最新の提出版に対する独立承認と必須検査の成功がそろうことも確かめます。
 
-```sh
-(
-  set -eu
-  : "${pr:?}" "${reviewed:?}" "${evidence:?}"
-  head=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
-  test "$head" = "$reviewed" || exit 1
-  gh api "repos/{owner}/{repo}/statuses/$reviewed" \
-    -f context=review -f state=success -f target_url="$evidence" \
-    -f description='独立レビューで承認済み'
-)
-```
-
-要修正なら `failure`、保留なら `pending` を使い、説明も判定に合わせます。上の成功例を実行しないでください。登録できない場合は未承認です。
+承認数の指定だけでは、特定の担当が特定の SHA を確認したことまでは保証できません。そこまで GitHub 側で強制する場合は、導入先で担当と対象 SHA を照合する必須チェックを用意し、発行元を実装者が操作できない GitHub App に限定します。
 
 ## ローカルでの検証
 
@@ -79,4 +83,4 @@ npm test
 
 ## ライセンス
 
-Superpowers © 2025 Jesse Vincent。原版の [MIT ライセンス](LICENSE) を同梱しています。
+Superpowers © 2025 Jesse Vincent。原版の MIT ライセンス（`LICENSE`） を同梱しています。
